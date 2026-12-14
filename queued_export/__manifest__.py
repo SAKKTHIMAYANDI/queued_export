@@ -17,4 +17,7 @@
     "assets": {
         "web.assets_backend": ["queued_export/static/src/**/*"],
     },
+    "images": ['static/description/banner.png'],
+    "installable": True,
+    "application": False,
 }
