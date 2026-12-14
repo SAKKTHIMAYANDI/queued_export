@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_queued_export_job_user,queued.export.job user,model_queued_export_job,base.group_user,1,0,0,1
+access_queued_export_threshold_admin,queued.export.threshold admin,model_queued_export_threshold,base.group_system,1,1,1,1

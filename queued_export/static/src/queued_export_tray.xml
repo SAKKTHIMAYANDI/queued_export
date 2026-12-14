@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="queued_export.Tray">
+        <div t-if="state.jobs.length" class="o_queued_export">
+            <Dropdown state="dropdown" beforeOpen.bind="load" menuClass="'o_queued_export_menu p-0'">
+                <button type="button" class="o_queued_export_toggle" title="Background exports" aria-label="Background exports">
+                    <i class="fa fa-download" role="img"/>
+                    <span t-if="readyCount" class="badge rounded-pill text-bg-success ms-1" t-esc="readyCount"/>
+                    <i t-elif="isBusy" class="fa fa-circle-o-notch fa-spin ms-1"/>
+                </button>
+                <t t-set-slot="content">
+                    <div class="px-3 py-2 border-bottom fw-bold">Background exports</div>
+                    <div t-foreach="state.jobs" t-as="job" t-key="job.id" class="o_queued_export_job px-3 py-2 border-bottom">
+                        <div class="d-flex justify-content-between gap-2">
+                            <span class="text-truncate fw-bold" t-esc="job.name"/>
+                            <span t-if="job.state === 'done'" class="badge text-bg-success">Ready</span>
+                            <span t-elif="job.state === 'failed'" class="badge text-bg-danger">Failed</span>
+                            <span t-elif="job.state === 'running'" class="badge text-bg-info">Working</span>
+                            <span t-else="" class="badge text-bg-secondary">Waiting</span>
+                        </div>
+                        <div class="small text-muted"><t t-esc="job.records"/> records · <t t-esc="job.format"/></div>
+                        <div t-if="job.error" class="small text-danger text-wrap" t-esc="job.error"/>
+                        <div class="d-flex gap-2 mt-1">
+                            <button t-if="job.state === 'done'" type="button" class="btn btn-sm btn-primary o_queued_export_download" t-on-click="() => this.download(job)">Download</button>
+                            <button t-if="job.state === 'failed'" type="button" class="btn btn-sm btn-secondary o_queued_export_retry" t-on-click="() => this.retry(job)">Retry</button>
+                            <button t-if="job.state !== 'running'" type="button" class="btn btn-sm btn-link text-muted ms-auto" title="Delete" t-on-click="() => this.remove(job)">
+                                <i class="fa fa-trash"/>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-link w-100" t-on-click="viewAll">View all</button>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+</templates>
