@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_job_list" model="ir.ui.view">
+        <field name="name">queued.export.job.list</field>
+        <field name="model">queued.export.job</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="state == 'failed'">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="res_model"/>
+                <field name="file_format"/>
+                <field name="record_count"/>
+                <field name="create_date" string="Requested"/>
+                <field name="date_done"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"
+                       decoration-danger="state == 'failed'"/>
+                <button name="action_download" type="object" string="Download" invisible="state != 'done'"/>
+                <button name="action_retry" type="object" string="Retry" invisible="state != 'failed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_job_form" model="ir.ui.view">
+        <field name="name">queued.export.job.form</field>
+        <field name="model">queued.export.job</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_download" type="object" string="Download"
+                            class="btn-primary" invisible="state != 'done'"/>
+                    <button name="action_retry" type="object" string="Retry"
+                            class="btn-primary" invisible="state != 'failed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,running,done"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not error">
+                        <field name="error"/>
+                    </div>
+                    <h1><field name="name"/></h1>
+                    <group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="res_model"/>
+                            <field name="file_format"/>
+                        </group>
+                        <group>
+                            <field name="record_count"/>
+                            <field name="row_count"/>
+                            <field name="create_date" string="Requested"/>
+                            <field name="date_done"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_queued_export_job" model="ir.actions.act_window">
+        <field name="name">Background Exports</field>
+        <field name="res_model">queued.export.job</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_threshold_list" model="ir.ui.view">
+        <field name="name">queued.export.threshold.list</field>
+        <field name="model">queued.export.threshold</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="model_id" options="{'no_create': True}"/>
+                <field name="threshold"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_queued_export_threshold" model="ir.actions.act_window">
+        <field name="name">Model Thresholds</field>
+        <field name="res_model">queued.export.threshold</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_root" name="Background Exports" parent="base.menu_administration"
+              groups="base.group_system" sequence="50"/>
+    <menuitem id="menu_jobs" name="All Exports" parent="menu_root"
+              action="action_queued_export_job" sequence="1"/>
+    <menuitem id="menu_thresholds" name="Model Thresholds" parent="menu_root"
+              action="action_queued_export_threshold" sequence="2"/>
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.queued.export</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Queued Export" name="queued_export">
+                    <block title="Background exports">
+                        <setting string="Queue above" help="Exports with more records than this run in the background.">
+                            <field name="queued_export_threshold"/> records
+                            <div>
+                                <button name="%(action_queued_export_threshold)d" type="action"
+                                        string="Thresholds per model" class="btn-link"/>
+                            </div>
+                        </setting>
+                        <setting string="Email when ready" help="Also send the requester a download link.">
+                            <field name="queued_export_send_email"/>
+                        </setting>
+                        <setting string="Maximum records" help="Larger exports are refused.">
+                            <field name="queued_export_max_rows"/>
+                        </setting>
+                        <setting string="Open exports per user" help="Waiting or running at the same time.">
+                            <field name="queued_export_max_open_jobs"/>
+                        </setting>
+                        <setting string="Keep files" help="Older exports and their files are deleted daily.">
+                            <field name="queued_export_retention_days"/> days
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_queued_export_job_own,Queued export: own jobs,queued.export.job,base.group_user,rd,"[('user_id', '=', user.id)]"
+access_queued_export_job_admin,Queued export: administrators see all,queued.export.job,base.group_system,rd,
+access_queued_export_threshold_admin,Queued export threshold: administrators,queued.export.threshold,base.group_system,crud,
